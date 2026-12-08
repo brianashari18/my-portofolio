@@ -14,7 +14,7 @@ const previousProjectCopy: Record<string, Partial<PortfolioProject>> = {
   'role-dice-app': {
     title: 'Role Dice App',
     tagline: 'Learning Flutter through a role-playing dice roller',
-    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), simulating dice rolls for role-playing games.',
+    description: 'A Flutter learning project that simulates dice rolls for role-playing games.',
     problem: 'This project was part of learning Flutter: a dice roller provided a compact interactive app flow to design and build.',
   },
 };
@@ -85,7 +85,7 @@ export function mergeReviewedProjectUpdates(content: PortfolioContent): Portfoli
     }
 
     if (project.id === 'role-dice-app' && updated.gallery?.length === 1 && reviewed.gallery?.length === 1
-      && updated.gallery[0].alt === 'Role Dice App opening screen with a yellow two-dot die') {
+      && updated.gallery[0].alt === 'Role Dice App opening screen with a yellow two-dot die on an orange gradient.') {
       updated = { ...updated, gallery: [{ ...updated.gallery[0], alt: reviewed.gallery[0].alt }] };
     }
 
