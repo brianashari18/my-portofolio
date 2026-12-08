@@ -1,6 +1,26 @@
 import { defaultPortfolioContent } from '../data/portfolioData';
 import type { PortfolioContent } from '../data/portfolioData';
 
+type PortfolioProject = PortfolioContent['projects'][number];
+
+const previousProjectCopy: Record<string, Partial<PortfolioProject>> = {
+  'meals-app': {
+    tagline: 'Learning Flutter through recipes and meal planning',
+    description: 'A Flutter learning project for discovering recipes and organizing meal plans.',
+    problem: 'This project was part of learning Flutter: recipe discovery and meal planning offered a practical product flow to build.',
+    features: ['Browse recipes', 'Choose recipes for a meal plan', 'Review planned meals'],
+    contributions: ['Developed the Flutter recipe-discovery and meal-planning flows as a hands-on learning project.'],
+  },
+  'role-dice-app': {
+    title: 'Role Dice App',
+    tagline: 'Learning Flutter through a role-playing dice roller',
+    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), simulating dice rolls for role-playing games.',
+    problem: 'This project was part of learning Flutter: a dice roller provided a compact interactive app flow to design and build.',
+  },
+};
+
+const previousFirebaseEvidenceIds = ['e-wise', 'chat-app', 'step-up', 'face-lock', 'flicknfit', 'fitspace', 'stocarbon'];
+
 // The public CMS still has these earlier lists. Upgrade only exact matches so
 // later edits made in the admin remain the source of truth.
 const previousTechnologies: Record<string, string[][]> = {
@@ -46,6 +66,9 @@ export function mergeReviewedProjectUpdates(content: PortfolioContent): Portfoli
       updated = { ...updated, technologies: reviewed.technologies };
     }
 
+    const previousCopy = previousProjectCopy[project.id];
+    if (previousCopy) updated = mergeExactCopy(updated, reviewed, previousCopy);
+
     if (project.id === 'mabrur-hajj-umrah') {
       if (isSameList(project.platforms, ['Mobile'])) updated = { ...updated, platforms: reviewed.platforms };
       if (!project.architecture && reviewed.architecture) updated = { ...updated, architecture: reviewed.architecture };
@@ -56,9 +79,50 @@ export function mergeReviewedProjectUpdates(content: PortfolioContent): Portfoli
       updated = { ...updated, links: reviewed.links };
     }
 
+    if (project.id === 'e-wise') {
+      if (!updated.featured && reviewed.featured) updated = { ...updated, featured: reviewed.featured };
+      if (!updated.links?.length && reviewed.links?.length) updated = { ...updated, links: reviewed.links };
+    }
+
+    if (project.id === 'role-dice-app' && updated.gallery?.length === 1 && reviewed.gallery?.length === 1
+      && updated.gallery[0].alt === 'Role Dice App opening screen with a yellow two-dot die') {
+      updated = { ...updated, gallery: [{ ...updated.gallery[0], alt: reviewed.gallery[0].alt }] };
+    }
+
     if (updated !== project) changed = true;
     return updated;
   });
 
-  return changed ? { ...content, projects } : content;
+  const reviewedFirebase = defaultPortfolioContent.skillCategories
+    .flatMap((category) => category.skills)
+    .find((skill) => skill.name === 'Firebase');
+  const skillCategories = content.skillCategories.map((category) => {
+    if (category.name !== 'Backend & software systems') return category;
+    let categoryChanged = false;
+    const skills = category.skills.map((skill) => {
+      if (skill.name !== 'Firebase' || !isSameList(skill.evidenceIds, previousFirebaseEvidenceIds) || !reviewedFirebase) return skill;
+      categoryChanged = true;
+      return { ...skill, evidenceIds: reviewedFirebase.evidenceIds };
+    });
+    if (categoryChanged) changed = true;
+    return categoryChanged ? { ...category, skills } : category;
+  });
+
+  return changed ? { ...content, projects, skillCategories } : content;
+}
+
+function mergeExactCopy(current: PortfolioProject, reviewed: PortfolioProject, previous: Partial<PortfolioProject>): PortfolioProject {
+  let updated = current;
+  for (const key of Object.keys(previous) as (keyof PortfolioProject)[]) {
+    const oldValue = previous[key];
+    const currentValue = updated[key];
+    const reviewedValue = reviewed[key];
+    const matchesPrevious = Array.isArray(oldValue) && Array.isArray(currentValue)
+      ? isSameList(oldValue as string[], currentValue as string[])
+      : currentValue === oldValue;
+    if (matchesPrevious && reviewedValue !== undefined) {
+      updated = { ...updated, [key]: reviewedValue };
+    }
+  }
+  return updated;
 }

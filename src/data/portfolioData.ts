@@ -684,7 +684,7 @@ const projectRecords: Project[] = [
     description: 'A Flutter app for learning about responsible e-waste disposal, finding nearby e-bank collection points, requesting pickups, and managing reward points.',
     categories: ['Flutter Development', 'Software Engineering'], platforms: ['Android', 'iOS'],
     technologies: ['Flutter', 'Dart', 'GetX', 'Firebase Authentication', 'Cloud Firestore', 'Google Sign-In', 'FlutterMap', 'Google Maps', 'Geolocator', 'Geocoding'],
-    role: 'Flutter Developer', timeline: 'Apr 2024 – Sep 2024', location: 'Jakarta & Bandung, Indonesia', featured: false, thumbnail: eWiseHomeImage,
+    role: 'Flutter Developer', timeline: 'Apr 2024 – Sep 2024', location: 'Jakarta & Bandung, Indonesia', featured: true, thumbnail: eWiseHomeImage,
     gallery: [
       { src: eWiseHomeImage, alt: 'E-Wise home screen with e-waste information, pickup, e-Bank, and WisePoint shortcuts', title: 'Home and services', caption: 'Entry points for e-waste education, collection, nearby e-banks, and points.', frame: 'phone', frameStyle: 'android' },
       { src: eWisePointsImage, alt: 'E-Wise WisePoint screen with a points balance, redeem and add actions, and an activity chart', title: 'WisePoint', caption: 'A points overview with redemption and activity information.', frame: 'phone', frameStyle: 'android' },
@@ -761,8 +761,8 @@ const projectRecords: Project[] = [
     ],
   },
   {
-    id: 'meals-app', slug: 'meals-app', title: 'Meals App', tagline: 'Learning Flutter through recipes and meal planning',
-    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), focused on discovering recipes and organizing meal plans.',
+    id: 'meals-app', slug: 'meals-app', title: 'Meals App', tagline: 'Learning Flutter through recipe discovery',
+    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), focused on browsing recipe categories, exploring a collection, and reviewing recipe details.',
     categories: ['Flutter Development', 'Software Engineering'], platforms: ['Android', 'iOS'],
     technologies: ['Flutter', 'Dart'], role: 'Course project', timeline: 'Mar 2024 – Apr 2024', location: 'Jakarta, Indonesia', featured: false, thumbnail: mealsCategoriesImage,
     gallery: [
@@ -770,10 +770,10 @@ const projectRecords: Project[] = [
       { src: mealsRecipeListImage, alt: 'Meals App recipe list displaying pasta and other sample dishes', title: 'Recipe collection', caption: 'Browse a list of dishes before opening an individual recipe.', frame: 'phone', frameStyle: 'android' },
       { src: mealsRecipeDetailImage, alt: 'Meals App recipe detail screen with a dish description and ingredient list', title: 'Recipe details', caption: 'Review a recipe and its ingredients on the detail screen.', frame: 'phone', frameStyle: 'android' },
     ],
-    problem: 'This project was part of learning Flutter: recipe discovery and meal planning offered a practical product flow to build.',
-    features: ['Browse recipes', 'Choose recipes for a meal plan', 'Review planned meals'],
+    problem: 'This project was part of learning Flutter: browsing recipes and building category, collection, and detail screens offered a practical mobile flow to build.',
+    features: ['Browse recipe categories', 'Explore the recipe collection', 'Review recipe details and ingredients'],
     contributions: [
-      'Developed the Flutter recipe-discovery and meal-planning flows as a hands-on learning project.',
+      'Developed the Flutter recipe-discovery experience across category, collection, and detail screens as a hands-on learning project.',
     ],
   },
   {
@@ -792,14 +792,14 @@ const projectRecords: Project[] = [
     ],
   },
   {
-    id: 'role-dice-app', slug: 'role-dice-app', title: 'Role Dice App', tagline: 'Learning Flutter through a role-playing dice roller',
-    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), simulating dice rolls for role-playing games.',
+    id: 'role-dice-app', slug: 'role-dice-app', title: 'Roll Dice App', tagline: 'Learning Flutter through a simple dice roller',
+    description: 'A learning project from Flutter & Dart - The Complete Guide (Udemy, Jan–Sep 2024), exploring a simple dice-rolling interaction.',
     categories: ['Flutter Development', 'Software Engineering'], platforms: ['Android', 'iOS'],
     technologies: ['Flutter', 'Dart'], role: 'Course project', timeline: 'May 2024 – Jun 2024', location: 'Jakarta, Indonesia', featured: false, thumbnail: roleDiceIntroImage,
     gallery: [
-      { src: roleDiceIntroImage, alt: 'Role Dice App opening screen with a yellow two-dot die', title: 'Dice roller', caption: 'The opening screen of a small Flutter dice-rolling learning project.', frame: 'phone', frameStyle: 'android' },
+      { src: roleDiceIntroImage, alt: 'Roll Dice opening screen with a yellow two-dot die', title: 'Dice roller', caption: 'The opening screen of a small Flutter dice-rolling learning project.', frame: 'phone', frameStyle: 'android' },
     ],
-    problem: 'This project was part of learning Flutter: a dice roller provided a compact interactive app flow to design and build.',
+    problem: 'This project was part of learning Flutter: a dice roller provided a compact interaction to design and build.',
     features: ['Roll a virtual die', 'View the simulated result'],
     contributions: [
       'Developed the Flutter dice-rolling experience as a hands-on learning project.',
@@ -956,7 +956,7 @@ export const skillCategories: SkillCategory[] = [
   { name: 'Backend & software systems', skills: [
     { name: 'Go', evidence: 'Demonstrated', evidenceIds: ['sprout', 'face-lock', 'flicknfit'] },
     { name: 'FastAPI', evidence: 'Demonstrated', evidenceIds: ['sprout', 'ppt-generator'] },
-    { name: 'Firebase', evidence: 'Demonstrated', evidenceIds: ['e-wise', 'chat-app', 'step-up', 'face-lock', 'flicknfit', 'fitspace', 'stocarbon'] },
+    { name: 'Firebase', evidence: 'Demonstrated', evidenceIds: ['e-wise', 'step-up', 'face-lock', 'flicknfit', 'fitspace', 'stocarbon'] },
     { name: 'Database programming', evidence: 'Demonstrated', evidenceIds: ['lensa'] },
     { name: 'ERP customization', evidence: 'Demonstrated', evidenceIds: ['lensa'] },
     { name: 'React & TypeScript', evidence: 'Demonstrated', evidenceIds: ['ppt-generator'], evidenceNote: 'Portfolio and presentation-generator frontend' },
