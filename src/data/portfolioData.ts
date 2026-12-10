@@ -580,15 +580,15 @@ const projectRecords: Project[] = [
   {
     id: 'music-information-retrieval-ta', slug: 'music-information-retrieval-ta', title: 'Final Thesis',
     tagline: 'Indonesian pop chord recognition with LSTM and instrument separation',
-    description: 'A Music Information Retrieval study on chord extraction from Indonesian pop audio. The model predicts one of 24 major/minor triad classes for each known, aligned segment; it does not detect chord boundaries or directly predict Roman-numeral functions.',
+    description: 'A Music Information Retrieval study on chord extraction from Indonesian pop audio. The model predicts Roman-numeral chord labels relative to each song’s tonal center, using a 24-class major/minor triad vocabulary. It classifies known, aligned segments rather than detecting chord boundaries.',
     categories: ['AI / ML Engineering', 'Software Engineering'], platforms: ['Python', 'Jupyter Notebook'],
     technologies: ['Python', 'PyTorch', 'NumPy', 'Pandas', 'BeautifulSoup', 'librosa', 'Demucs', 'HPSS', 'MFCC', 'Chromagram', 'RNN', 'GRU', 'LSTM', 'BiLSTM', 'Transformer'],
     role: 'Researcher · ML Engineer', timeline: 'Jan 2025 – Jul 2026', location: 'Bandung & Jakarta, Indonesia', featured: false,
     problem: 'The study addresses a research gap identified in its paper: Indonesian pop lacked a frame-level chord-recognition baseline, while a small annotated dataset made the task vulnerable to class imbalance, vocal and percussion noise, and overfitting in high-capacity models.',
-    solution: 'I built a data-centric Automatic Chord Extraction pipeline around a curated, manually annotated corpus of 50 Indonesian pop songs (about 3.2 hours and 4,561 labeled segments). It aligns chord labels with audio, tests Demucs stem separation and Harmonic-Percussive Source Separation (HPSS), pools temporal features, and compares audio representations and sequence models. The final classifier uses chromagram sequences with a unidirectional LSTM to predict 24 major/minor triad classes within provided segment boundaries.',
+    solution: 'I built a data-centric Automatic Chord Extraction pipeline around a curated, manually annotated corpus of 50 Indonesian pop songs (about 3.2 hours and 4,561 labeled segments). The paper describes 24 major/minor triad classes and Roman-numeral labels relative to each song’s tonal center. With ground-truth segment boundaries supplied, a unidirectional LSTM classifies known chord intervals rather than detecting chord changes. The pipeline compares Demucs stem separation, Harmonic-Percussive Source Separation (HPSS), pooled audio features, and sequence-model configurations.',
     features: [
       'Curate chord labels for 50 Indonesian pop songs, totaling about 3.2 hours and 4,561 annotated segments',
-      'Predict one of 24 major/minor triad chord classes for each aligned audio segment',
+      'Predict Roman-numeral chord labels from a 24-class major/minor triad vocabulary for each aligned segment',
       'Compare raw audio and Demucs-separated instrument mixes, with HPSS to reduce percussive interference',
       'Evaluate pooled Constant-Q Chromagram and MFCC representations',
       'Compare recurrent and Transformer configurations, then use a unidirectional LSTM for the final sequence model',
@@ -607,6 +607,7 @@ const projectRecords: Project[] = [
     results: [
       'In the paper’s reported 5-fold, song-level comparison, guitar+piano input reached 57.9 ± 9.3% mean validation accuracy, compared with 56.8 ± 11.5% for raw audio.',
       'The guitar+piano+bass mix achieved the highest reported majmin chord-quality score: 0.596 ± 0.090, compared with 0.590 ± 0.084 for raw audio. The best input differed by metric.',
+      'Five musicians cross-checked a random 10% subset of the annotations; the paper reports average pairwise Cohen’s κ = 0.80 as inter-annotator agreement, separate from model performance.',
     ],
     links: [
       { label: 'Chord data scraper', href: 'https://github.com/brianashari18/ta-chord-scrapping', kind: 'github' },
