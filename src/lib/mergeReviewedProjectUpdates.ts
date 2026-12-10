@@ -20,6 +20,7 @@ const previousProjectCopy: Record<string, Partial<PortfolioProject>> = {
 };
 
 const previousFirebaseEvidenceIds = ['e-wise', 'chat-app', 'step-up', 'face-lock', 'flicknfit', 'fitspace', 'stocarbon'];
+const previousThesisWorkflowOutput = 'A low-resource baseline for classifying major/minor triad chords in known audio segments. It supports harmonic-function analysis in tonal context but does not predict Roman numerals or locate chord boundaries.';
 
 // The public CMS still has these earlier lists. Upgrade only exact matches so
 // later edits made in the admin remain the source of truth.
@@ -68,6 +69,10 @@ export function mergeReviewedProjectUpdates(content: PortfolioContent): Portfoli
 
     const previousCopy = previousProjectCopy[project.id];
     if (previousCopy) updated = mergeExactCopy(updated, reviewed, previousCopy);
+
+    if (project.id === 'music-information-retrieval-ta' && project.workflow?.output === previousThesisWorkflowOutput && reviewed.workflow) {
+      updated = { ...updated, workflow: reviewed.workflow };
+    }
 
     if (project.id === 'mabrur-hajj-umrah') {
       if (isSameList(project.platforms, ['Mobile'])) updated = { ...updated, platforms: reviewed.platforms };
